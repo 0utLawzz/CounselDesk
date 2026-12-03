@@ -1,0 +1,440 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authorized workspace user profile (Admin/Operator or Reviewer/Supervisor).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "reviewer"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AuthorizedEmail": {
+      "title": "AuthorizedEmail",
+      "description": "Allowlisted email granted Admin or Reviewer access.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin", "reviewer"] },
+        "label": { "type": "string", "maxLength": 80 },
+        "addedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "addedBy", "createdAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Client registry entry with unique client code and contact details.",
+      "type": "object",
+      "properties": {
+        "clientCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 4000 },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientCode", "name", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Imported WhatsApp conversation identity and deduplication cursor.",
+      "type": "object",
+      "properties": {
+        "contactName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "phoneNumber": { "type": "string", "maxLength": 40 },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "clientCode": { "type": "string", "maxLength": 40 },
+        "messageCount": { "type": "number" },
+        "lastMessageAt": { "type": "string", "maxLength": 64 },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contactName", "messageCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "WhatsAppMessage": {
+      "title": "WhatsAppMessage",
+      "description": "Individual WhatsApp message parsed from export with hash for deduplication.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sender": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 8000 },
+        "timestampIso": { "type": "string", "maxLength": 64 },
+        "displayTimestamp": { "type": "string", "maxLength": 64 },
+        "messageHash": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "hasMedia": { "type": "boolean" },
+        "mediaId": { "type": "string", "maxLength": 128 },
+        "mediaFileName": { "type": "string", "maxLength": 200 },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "sender", "body", "timestampIso", "messageHash", "hasMedia", "createdBy", "createdAt"]
+    },
+    "MediaAttachment": {
+      "title": "MediaAttachment",
+      "description": "Metadata for imported WhatsApp images and task/case supporting files.",
+      "type": "object",
+      "properties": {
+        "ownerType": { "type": "string", "enum": ["whatsapp_message", "task", "client", "trademark", "letter"] },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "conversationId": { "type": "string", "maxLength": 128 },
+        "messageId": { "type": "string", "maxLength": 128 },
+        "taskId": { "type": "string", "maxLength": 128 },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "sizeBytes": { "type": "number" },
+        "fileHash": { "type": "string", "maxLength": 128 },
+        "messageTimestampIso": { "type": "string", "maxLength": 64 },
+        "isDeleted": { "type": "boolean" },
+        "deletedAt": { "type": "string", "maxLength": 64 },
+        "deletedBy": { "type": "string", "maxLength": 160 },
+        "deletionReason": { "type": "string", "maxLength": 300 },
+        "retentionDays": { "type": "number" },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerType", "ownerId", "fileName", "mimeType", "sizeBytes", "isDeleted", "createdBy", "createdAt"]
+    },
+    "MediaBlob": {
+      "title": "MediaBlob",
+      "description": "Separated binary payload storage so message/metadata collections stay binary-free.",
+      "type": "object",
+      "properties": {
+        "mediaId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dataUrl": { "type": "string", "minLength": 1, "maxLength": 950000 },
+        "sizeBytes": { "type": "number" },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mediaId", "dataUrl", "sizeBytes", "createdBy", "createdAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Operational work item with client reference, category, priority, reminders, and review workflow.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "clientCode": { "type": "string", "maxLength": 40 },
+        "mainTaskType": { "type": "string", "maxLength": 100 },
+        "referenceTag": { "type": "string", "maxLength": 100 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "subcategoryName": { "type": "string", "maxLength": 120 },
+        "priority": { "type": "string", "enum": ["Urgent", "High", "Normal", "Low"] },
+        "assignedTo": { "type": "string", "maxLength": 120 },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "reminderAt": { "type": "string", "maxLength": 64 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "New",
+            "Assigned",
+            "In Progress",
+            "Waiting for Client",
+            "Pending",
+            "Completed",
+            "Submitted for Review",
+            "Revision Required",
+            "Approved",
+            "Resolved"
+          ]
+        },
+        "notes": { "type": "string", "maxLength": 4000 },
+        "tags": { "type": "array" },
+        "linkedConversationId": { "type": "string", "maxLength": 128 },
+        "linkedMessageIds": { "type": "array" },
+        "reviewerComment": { "type": "string", "maxLength": 2000 },
+        "reviewedBy": { "type": "string", "maxLength": 160 },
+        "reviewedAt": { "type": "string", "maxLength": 64 },
+        "completedAt": { "type": "string", "maxLength": 64 },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "categoryName", "priority", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "TaskStatusHistory": {
+      "title": "TaskStatusHistory",
+      "description": "Immutable log of task status changes.",
+      "type": "object",
+      "properties": {
+        "taskId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fromStatus": { "type": "string", "maxLength": 64 },
+        "toStatus": { "type": "string", "maxLength": 64 },
+        "changedBy": { "type": "string", "maxLength": 128 },
+        "changedByEmail": { "type": "string", "maxLength": 160 },
+        "note": { "type": "string", "maxLength": 1000 },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["taskId", "fromStatus", "toStatus", "changedBy", "changedByEmail", "createdAt"]
+    },
+    "TaskComment": {
+      "title": "TaskComment",
+      "description": "Comments and supervisor review remarks on tasks.",
+      "type": "object",
+      "properties": {
+        "taskId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "authorRole": { "type": "string", "enum": ["admin", "reviewer"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "actionType": { "type": "string", "maxLength": 64 },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["taskId", "authorUid", "authorName", "authorRole", "body", "createdAt"]
+    },
+    "TaskCategory": {
+      "title": "TaskCategory",
+      "description": "Editable work category and subcategories list.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subcategories": { "type": "array" },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "subcategories", "sortOrder", "isActive", "createdBy", "updatedAt"]
+    },
+    "Tag": {
+      "title": "Tag",
+      "description": "Reusable task-type or client/case reference tag.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "kind": { "type": "string", "enum": ["task_type", "reference"] },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "kind", "createdBy", "createdAt"]
+    },
+    "TrademarkCase": {
+      "title": "TrademarkCase",
+      "description": "Four-stage IPO Pakistan trademark workflow record.",
+      "type": "object",
+      "properties": {
+        "caseNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "markName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classNumber": { "type": "string", "maxLength": 32 },
+        "formCode": { "type": "string", "maxLength": 32 },
+        "formPurpose": { "type": "string", "maxLength": 200 },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "clientCode": { "type": "string", "maxLength": 40 },
+        "taskId": { "type": "string", "maxLength": 128 },
+        "currentStage": { "type": "number" },
+        "stage1": { "type": "object" },
+        "stage2": { "type": "object" },
+        "stage3": { "type": "object" },
+        "stage4": { "type": "object" },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["caseNumber", "markName", "currentStage", "stage1", "stage2", "stage3", "stage4", "createdBy", "createdAt", "updatedAt"]
+    },
+    "TrademarkStageHistory": {
+      "title": "TrademarkStageHistory",
+      "description": "Immutable stage progression log for trademark cases.",
+      "type": "object",
+      "properties": {
+        "caseId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "stageNumber": { "type": "number" },
+        "stageName": { "type": "string", "maxLength": 100 },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["caseId", "stageNumber", "stageName", "summary", "updatedBy", "createdBy", "createdAt"]
+    },
+    "TrademarkForm": {
+      "title": "TrademarkForm",
+      "description": "Editable IPO Pakistan trademark form schedule entry.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "purpose": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "officialFee": { "type": "string", "maxLength": 80 },
+        "verificationNote": { "type": "string", "maxLength": 500 },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "purpose", "isActive", "sortOrder", "createdBy", "updatedAt"]
+    },
+    "LetterRecord": {
+      "title": "LetterRecord",
+      "description": "Letters, official communications, announcements, client notices, and internal notes.",
+      "type": "object",
+      "properties": {
+        "recordType": { "type": "string", "enum": ["letter", "communication", "announcement", "notice", "internal_note"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "referenceNo": { "type": "string", "maxLength": 80 },
+        "body": { "type": "string", "maxLength": 8000 },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "clientCode": { "type": "string", "maxLength": 40 },
+        "taskId": { "type": "string", "maxLength": 128 },
+        "caseId": { "type": "string", "maxLength": 128 },
+        "issueDate": { "type": "string", "maxLength": 32 },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recordType", "title", "body", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "Configurable task, due-date, follow-up, and review reminders.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "dueAt": { "type": "string", "maxLength": 64 },
+        "kind": { "type": "string", "enum": ["task", "due_date", "follow_up", "review"] },
+        "taskId": { "type": "string", "maxLength": 128 },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "clientCode": { "type": "string", "maxLength": 40 },
+        "isDone": { "type": "boolean" },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "dueAt", "kind", "isDone", "createdBy", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Operational, media deletion, review, and backup verification audit records.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "entityType": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "entityType", "summary", "actorUid", "actorEmail", "createdAt"]
+    },
+    "ApplicationSettings": {
+      "title": "ApplicationSettings",
+      "description": "Workspace configuration including media retention days, priority levels, and backup log.",
+      "type": "object",
+      "properties": {
+        "defaultRetentionDays": { "type": "number" },
+        "priorityLevels": { "type": "array" },
+        "reviewerEmail": { "type": "string", "maxLength": 160 },
+        "backupRecords": { "type": "array" },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["defaultRetentionDays", "priorityLevels", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authorized user accounts (Admin and Reviewer)."
+    },
+    "/authorized_emails/{emailKey}": {
+      "schema": { "$ref": "#/entities/AuthorizedEmail" },
+      "description": "Pre-authorized user allowlist controlled by Admin."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Client registry with unique client codes."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Imported WhatsApp chat identities."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/WhatsAppMessage" },
+      "description": "Immutable imported WhatsApp messages."
+    },
+    "/media_attachments/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAttachment" },
+      "description": "Attachment and WhatsApp image metadata."
+    },
+    "/media_blobs/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaBlob" },
+      "description": "Separated media data payloads."
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Operational tasks with priorities, categories, and review states."
+    },
+    "/task_status_history/{historyId}": {
+      "schema": { "$ref": "#/entities/TaskStatusHistory" },
+      "description": "Immutable task status change history."
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/TaskComment" },
+      "description": "Task and supervisor review comments."
+    },
+    "/task_categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/TaskCategory" },
+      "description": "Editable task categories and subcategories."
+    },
+    "/tags/{tagId}": {
+      "schema": { "$ref": "#/entities/Tag" },
+      "description": "Reusable tags for task types and client references."
+    },
+    "/trademark_cases/{caseId}": {
+      "schema": { "$ref": "#/entities/TrademarkCase" },
+      "description": "Four-stage IPO Pakistan trademark workflow records."
+    },
+    "/trademark_stage_history/{entryId}": {
+      "schema": { "$ref": "#/entities/TrademarkStageHistory" },
+      "description": "Immutable stage update history for trademark cases."
+    },
+    "/trademark_forms/{formId}": {
+      "schema": { "$ref": "#/entities/TrademarkForm" },
+      "description": "Editable IPO Pakistan form master list."
+    },
+    "/letters/{letterId}": {
+      "schema": { "$ref": "#/entities/LetterRecord" },
+      "description": "Letters, announcements, official notices, and internal notes."
+    },
+    "/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/Reminder" },
+      "description": "Reminders and follow-up alerts."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Audit records for deletions, approvals, and backups."
+    },
+    "/application_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/ApplicationSettings" },
+      "description": "System-wide retention, priority, and backup settings."
+    }
+  }
+}

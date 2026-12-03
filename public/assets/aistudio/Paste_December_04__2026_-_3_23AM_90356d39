@@ -1,0 +1,927 @@
+# WhatsApp Records & Task Management System
+## Master Blueprint, Technical Specification & AI Development Instructions
+
+**Document status:** Version 1.0 — Initial Blueprint  
+**Project type:** Private, cloud-hosted task and client records management system  
+**Primary users:** Two authorized users  
+**Initial technology direction:** Next.js + Supabase + GitHub + Vercel
+
+---
+
+# 1. Project Objective
+
+Build a private, online application to manage:
+
+- WhatsApp chat imports and historical records.
+- Client information, codes, references and work history.
+- Daily tasks, priorities, categories and reminders.
+- Trademark and IPO Pakistan case workflows.
+- NTN, SECP, filing and profile-related work.
+- Attachments, evidence and supporting documents.
+- Daily, monthly and performance reports.
+- Supervisor review, comments and task approvals.
+
+The application must be accessible from desktop and mobile, without depending on one computer. It should be designed as a responsive web application and be installable as a PWA where practical.
+
+# 2. Users, Login & Permissions
+
+Only two authorized people should have access initially.
+
+### User A — Admin / Operator
+- Create and manage tasks.
+- Import WhatsApp conversations.
+- Manage clients, contacts and tags.
+- Upload attachments and evidence.
+- Set priorities, reminders and deadlines.
+- Update task progress.
+- Generate reports.
+- Manage application settings and records.
+
+### User B — Reviewer / Supervisor
+- View assigned work and daily summaries.
+- View client and task history.
+- Open attachments and supporting evidence.
+- Mark a task as Approved / Done.
+- Mark a task as Not Completed.
+- Request Correction / Revision.
+- Add a short comment or reply.
+- Mark a reviewed issue as Resolved.
+
+Keep the interface simple. The reviewer should not need access to complicated administrative options.
+
+**Authentication:** Secure username/email and password login. Only two authorized accounts should be provisioned initially. Do not use a shared hardcoded password.
+
+# 3. WhatsApp Import & Records
+
+### Supported imports
+- WhatsApp text export (.txt).
+- Optional images included in the export.
+- Videos, audio and other documents are outside the initial import scope.
+
+### Import options
+- Import text only.
+- Import text with images.
+
+### Chat identity
+On the first import, allow the operator to specify:
+- Contact / chat name.
+- WhatsApp phone number.
+- Optional internal client code.
+
+Save the identity for future imports.
+
+### Duplicate detection
+When importing a newer export:
+- Identify the existing conversation.
+- Detect messages already imported.
+- Add only new messages.
+- Preserve old messages.
+- Never overwrite the entire conversation.
+- Prevent duplicate images where possible.
+- Ask for confirmation when chat identity is uncertain.
+
+### Media storage
+- Store message data and metadata in Supabase Database.
+- Store actual image files in Supabase Storage.
+- Link each image to its original message and timestamp.
+- Provide an option to delete images.
+- Record deletion activity.
+- Do not store image binaries directly in database tables.
+
+Image deletion policy and retention period should be configurable.
+
+# 4. Client Management & Tagging
+
+Every client should have a unique client code or reference.
+
+Example:
+- Client 100
+- Client 101
+- Client 102
+
+Each client record should support:
+- Client name.
+- Contact number.
+- Client code.
+- Related WhatsApp conversation.
+- Tasks and case history.
+- Previous work.
+- Notes and attachments.
+- Current and completed assignments.
+
+### Tagging system
+
+Every task should have two essential identifiers:
+
+1. **Main task type:** What work needs to be done?
+2. **Reference tag:** Which client, case or assignment does it belong to?
+
+Tags must support:
+- Add.
+- Edit.
+- Rename.
+- Delete.
+- Search.
+- Filter.
+- Reuse.
+
+When a client returns after two months or longer, searching their client code should show their previous tasks, communications, attachments and completed work.
+
+# 5. Task Management
+
+Every task should have:
+
+- Task title.
+- Description / purpose.
+- Client code or reference tag.
+- Category and subcategory.
+- Priority.
+- Assigned person.
+- Creation date.
+- Due date.
+- Reminder.
+- Current status.
+- Notes and comments.
+- Attachments.
+- Linked WhatsApp evidence.
+- Completion and review history.
+
+### Task statuses
+
+- New.
+- Assigned.
+- In Progress.
+- Waiting for Client.
+- Pending.
+- Completed.
+- Submitted for Review.
+- Revision Required.
+- Approved.
+- Resolved.
+
+Maintain a history of status changes rather than silently replacing old values.
+
+### Priorities
+
+Provide configurable priority levels. Suggested defaults:
+- Urgent.
+- High.
+- Normal.
+- Low.
+
+# 6. Main Work Categories
+
+The category system must be manageable through the admin panel.
+
+### A. Filing
+- Application preparation.
+- Case creation.
+- Document preparation.
+- Submission-related work.
+- Other filing tasks.
+
+### B. NTN
+- Create NTN.
+- Update profile.
+- Update submitted application.
+- Account recovery.
+- Contact client.
+- Profile verification.
+- Other NTN-related work.
+
+### C. SECP
+- Company-related work.
+- Company profile updates.
+- Company creation.
+- Name availability / name checking.
+- Company name reservation / booking.
+- Other SECP services.
+
+### D. Trademark / IPO Pakistan
+- Trademark application.
+- Registration-related work.
+- Opposition.
+- Counter-statement.
+- Correction.
+- Extension.
+- Restoration.
+- Hearing.
+- Renewal.
+- Other trademark-related work.
+
+### E. Other
+- Letters.
+- Announcements.
+- General assignments.
+- Miscellaneous tasks.
+
+Categories and subcategories must be editable without changing application code.
+
+# 7. Trademark — Four-Stage Workflow
+
+Trademark work should have a dedicated four-stage tracking system.
+
+### Stage 1 — Initial Receipt
+Track:
+- New instructions received.
+- Client details and documents received.
+- Initial case information.
+- Date received.
+- Related tasks and notes.
+
+### Stage 2 — Assignment
+Track:
+- Work assigned.
+- Assigned person or team.
+- Assignment date.
+- Related work and pending actions.
+- Follow-up dates.
+
+### Stage 3 — Demand Notes
+Track:
+- Demand note received or prepared.
+- Related team work.
+- Required action.
+- Pending information.
+- Due dates and updates.
+
+### Stage 4 — Ticket Dispatch / Receipt / Delivery
+Track:
+- Ticket dispatched.
+- Ticket received.
+- Delivery status.
+- Delivery date.
+- Proof of delivery.
+- Final remarks.
+
+Every stage must preserve timestamps, attachments, comments and previous updates.
+
+### IPO Pakistan form master list
+
+The supplied IPO Pakistan schedule included these forms and descriptions:
+
+| Form | Recorded purpose |
+|---|---|
+| TM 01 | Application for registration |
+| TM 02 | Convention country / temporary exhibition |
+| TM 05 | Notice of opposition |
+| TM 06 | Counter-statement |
+| TM 07 | Notice of intention to attend hearing |
+| TM 11 | Registration-related form |
+| TM 12 | Renewal |
+| TM 13 | Restoration |
+| TM 15 | Grounds of decision |
+| TM 16 | Clerical correction / amendment |
+| TM 24 | Subsequent proprietor registration |
+| TM 33 | Change of proprietor name / description |
+| TM 34 | Change of business address |
+| TM 46 | Registrar certificate |
+| TM 55 | Search request |
+| TM 56 | Extension of time |
+| TM 57 | Restoration of abandoned trademark |
+
+**Important verification notes:**
+- The supplied schedule describes TM 56 as extension of time and TM 57 as restoration. This differs from the initial verbal recollection.
+- TM 36 was mentioned but was not present in the supplied schedule.
+- TM 01 and TM 02 are described as applications for registration; TM 11 has a separate registration-related description.
+- Fees in the supplied 2019 schedule must not be treated as verified current fees.
+
+The form master list must be editable, including descriptions, fees, active/inactive status and additional forms.
+
+# 8. Letters, Announcements & Database Records
+
+Include a section for:
+- Letters.
+- Official communications.
+- Announcements.
+- Client-related notices.
+- Internal notes.
+
+Records should be searchable and linked to the relevant client, case or task.
+
+# 9. Daily Summary & Performance Reporting
+
+The dashboard should show:
+
+### Today's Summary
+- Tasks received today.
+- Tasks assigned today.
+- Tasks completed today.
+- Tasks still pending.
+- Tasks awaiting review.
+- Overdue tasks.
+- Important reminders.
+
+### Tomorrow's Planning
+- Upcoming tasks.
+- Pending follow-ups.
+- Priority assignments.
+- Outstanding work from previous days.
+
+### Monthly Summary
+- Total tasks received.
+- Completed tasks.
+- Pending tasks.
+- Overdue tasks.
+- Approved tasks.
+- Revision requests.
+- Client-wise performance and history.
+
+### PDF Report
+
+Generate a professional PDF report that can be sent to the supervisor.
+
+Include:
+- Date and reporting period.
+- Task reference and client code.
+- Task description.
+- Work completed.
+- Current status.
+- Supporting attachments or attachment references.
+- Supervisor comments.
+- Approval / correction marking.
+
+The report should make it easy for the supervisor to understand what was done without asking for the same information separately.
+
+# 10. Attachments & Evidence
+
+Every task should support attachments.
+
+Examples:
+- Application copies.
+- Screenshots.
+- Letters.
+- PDFs.
+- Images.
+- WhatsApp evidence.
+- Submission receipts.
+- Delivery proof.
+
+Attachments must be linked to their relevant task and client.
+
+The reviewer should be able to open a task and access its related data and files from the same place.
+
+# 11. WhatsApp Evidence & Historical Proof
+
+Allow the operator to link a relevant imported conversation or selected messages to a task.
+
+Example:
+Client 100 → NTN Creation → Linked WhatsApp Messages → Supporting Files → Completion Record.
+
+This should provide evidence of:
+- Instructions received.
+- Client contacted.
+- Information requested.
+- Work performed.
+- Work delivered.
+
+Keep the original imported conversation unchanged. Linking evidence must not alter the original chat record.
+
+# 12. Reminders & Notifications
+
+Provide:
+- Task reminders.
+- Due-date reminders.
+- Follow-up reminders.
+- Pending task alerts.
+- Overdue notifications.
+- Review and correction notifications.
+
+Reminders should be configurable and visible in the dashboard.
+
+# 13. Application Dashboard & Quick Entry
+
+When the application opens, show a simple dashboard with:
+
+- Current tasks.
+- Quick Add Task.
+- Today's summary.
+- Pending tasks.
+- Upcoming reminders.
+- Recent client activity.
+- Recent imported conversations.
+
+Quick Add Task should capture:
+- Task title.
+- Task purpose / context.
+- Client reference.
+- Category.
+- Priority.
+- Due date.
+- Notes.
+
+Keep task creation fast and avoid unnecessarily complicated forms.
+
+# 14. Suggested Technical Architecture
+
+### Frontend
+**Next.js + TypeScript**
+- Responsive interface.
+- Desktop and mobile layouts.
+- Reusable components.
+- PWA support where practical.
+
+### Database & Backend
+**Supabase**
+- PostgreSQL database.
+- Authentication.
+- Row Level Security (RLS).
+- File storage.
+- Database migrations.
+- Audit and activity records.
+
+### Hosting
+**Vercel**
+- Production deployment.
+- Preview deployments.
+- Environment configuration.
+- Automatic deployment from the designated GitHub branch.
+
+### Source Control
+**GitHub**
+- Complete source code.
+- Version history.
+- Branch management.
+- Pull requests.
+- Commit records.
+- GitHub Actions CI.
+
+### Suggested data entities
+- users
+- clients
+- contacts
+- conversations
+- messages
+- media_attachments
+- tasks
+- task_categories
+- task_subcategories
+- tags
+- task_tags
+- task_status_history
+- trademark_cases
+- trademark_stages
+- trademark_forms
+- reminders
+- comments
+- letters
+- announcements
+- audit_logs
+- application_settings
+
+Use appropriate relationships, indexes, constraints and access policies. Avoid storing duplicate client or task information unnecessarily.
+
+# 15. Backup & Recovery Strategy
+
+GitHub is the source-code backup and recovery system. It is not a substitute for database and file backups.
+
+### Code backup
+- Commit every meaningful change.
+- Push changes to GitHub.
+- Use branches and tags for important milestones.
+- Keep a stable production branch.
+- Preserve the ability to roll back to a known working commit.
+
+### Database backup
+- Use Supabase's supported backup capabilities according to the selected plan.
+- Use database migrations stored in GitHub.
+- Keep a documented recovery procedure.
+- Test restoration periodically.
+
+### Media backup
+- Keep uploaded images and files in managed storage.
+- Define a separate backup and recovery approach for storage objects.
+- Do not assume database backups automatically protect every uploaded file.
+
+### Backup verification
+Record:
+- Backup date.
+- Backup type.
+- Source.
+- Status.
+- Restoration test result.
+
+# 16. GitHub Development & Automatic Publishing Rules
+
+**This is a mandatory development instruction.**
+
+Whenever code or application configuration is changed:
+
+1. Inspect the current GitHub repository and working branch.
+2. Understand the existing architecture before modifying anything.
+3. Make a focused change.
+4. Run the relevant tests and checks.
+5. Check for regressions.
+6. Review the Git diff.
+7. Commit the verified change.
+8. Push it to GitHub without requiring repeated user confirmation for routine, authorized changes.
+9. Allow GitHub Actions and Vercel to perform their configured workflows.
+10. Verify deployment status and report the result.
+
+Do not claim a deployment succeeded until it has been verified.
+
+### Commit messages
+
+Use meaningful commit messages.
+
+Examples:
+- `feat(tasks): add client reference tagging`
+- `fix(import): prevent duplicate WhatsApp messages`
+- `feat(reports): add daily PDF summary`
+- `security(auth): strengthen reviewer access controls`
+- `docs(agent): update development instructions`
+
+### Push comments / change records
+
+Every meaningful push must have a clear description of:
+- What changed.
+- Why it changed.
+- Files or modules affected.
+- Tests performed.
+- Deployment result, when available.
+
+Use Git commit messages, pull request descriptions and release notes as appropriate.
+
+### Important deployment distinction
+
+A normal application code push can trigger Vercel deployment through GitHub integration.
+
+Supabase database changes must use reviewed, version-controlled migrations. Do not automatically modify production database structures just because any file was committed.
+
+# 17. GitHub Actions & CI/CD
+
+Create GitHub Actions workflows for:
+
+### Continuous Integration
+- Dependency installation.
+- TypeScript checks.
+- Linting.
+- Unit tests.
+- Build verification.
+- Security and dependency checks where practical.
+
+### Deployment
+- Trigger Vercel deployment through the configured integration.
+- Use preview deployments for review.
+- Promote verified changes to production through the chosen branch workflow.
+
+### Database workflow
+- Validate Supabase migrations.
+- Use a safe development or staging environment first.
+- Apply production migrations through a controlled workflow.
+- Never expose service-role keys in logs or frontend code.
+
+### Workflow failure
+If a workflow fails:
+- Stop the deployment process.
+- Identify the failing job and step.
+- Record the error.
+- Fix and rerun checks.
+- Do not silently ignore failed checks.
+
+# 18. Repository Structure & Code Organization
+
+Use a clear, standardized structure. Suggested initial layout:
+
+```text
+project/
+├── app/
+│   ├── dashboard/
+│   ├── clients/
+│   ├── tasks/
+│   ├── conversations/
+│   ├── trademark/
+│   ├── reports/
+│   └── settings/
+├── components/
+│   ├── layout/
+│   ├── tasks/
+│   ├── clients/
+│   └── shared/
+├── lib/
+│   ├── auth/
+│   ├── database/
+│   ├── imports/
+│   ├── reports/
+│   └── validation/
+├── types/
+├── hooks/
+├── public/
+│   ├── icons/
+│   ├── images/
+│   └── manifest/
+├── supabase/
+│   ├── migrations/
+│   ├── seed/
+│   └── tests/
+├── tests/
+├── docs/
+│   ├── INSTALLATION.md
+│   ├── TROUBLESHOOTING.md
+│   ├── ARCHITECTURE.md
+│   └── DEPLOYMENT.md
+├── AVR/
+│   └── README.md
+├── .github/
+│   └── workflows/
+├── AGENTS.md
+├── MEMORY.md
+├── README.md
+├── CHANGELOG.md
+├── .gitignore
+└── package.json
+```
+
+The exact folder structure may be adjusted to the framework, but keep the same organization principles.
+
+### Code organization rules
+- Avoid duplicate files and components.
+- Avoid unnecessary backup copies inside the source tree.
+- Remove temporary test artifacts after confirming they are no longer needed.
+- Use descriptive file names.
+- Keep reusable components separate.
+- Add meaningful comments where logic is not self-explanatory.
+- Add function descriptions and expected inputs/outputs.
+- Use consistent naming conventions.
+- Avoid giant files that mix unrelated responsibilities.
+- Record important architectural decisions.
+
+### Code identification
+For important modules and functions, include:
+- Purpose.
+- Related feature.
+- Dependencies.
+- Expected behavior.
+- Possible failure cases.
+
+Use Git history and commit hashes for version identification. Do not create arbitrary hash labels that conflict with Git's own identifiers.
+
+# 19. AGENTS.md — AI Development Instructions
+
+Create an `AGENTS.md` file containing permanent instructions for AI coding agents.
+
+The agent must:
+
+1. Read `AGENTS.md`, `MEMORY.md` and relevant documentation before making changes.
+2. Inspect the existing project before creating files.
+3. Follow the existing architecture and naming conventions.
+4. Avoid unnecessary rewrites.
+5. Avoid duplicate components and backup files.
+6. Keep code modular and documented.
+7. Validate every meaningful modification.
+8. Check security, authentication and database access.
+9. Update documentation when behavior changes.
+10. Run tests and production build checks.
+11. Commit and push verified changes under the authorized workflow.
+12. Report the exact commit, tests and deployment result.
+13. Never expose secrets or private client data.
+14. Never invent successful test or deployment results.
+15. Ask for approval only for genuinely consequential actions, such as destructive data deletion, irreversible migrations, external payments or changes outside the authorized scope.
+
+# 20. MEMORY.md — Project Memory
+
+Maintain a separate `MEMORY.md` file for durable project knowledge.
+
+It should contain:
+- Project purpose.
+- Current architecture.
+- Important design decisions.
+- Current development status.
+- Completed features.
+- Pending features.
+- Known limitations.
+- Database structure overview.
+- Deployment details without secrets.
+- Important GitHub branches and workflows.
+- Known bugs and their status.
+- Next recommended development task.
+
+Update this file when a meaningful architectural or project-level change occurs.
+
+Do not use it as a replacement for Git history, audit logs or technical documentation.
+
+# 21. AVR / Audit Records
+
+Create a dedicated `AVR/` folder for audit and verification records. The exact expansion of the acronym AVR can be confirmed later; for now, preserve the requested folder name.
+
+Keep records of:
+- Development changes.
+- Test results.
+- Deployment verification.
+- Database migration results.
+- Security checks.
+- Backup verification.
+- Recovery tests.
+- Important incidents and resolutions.
+
+Use dated, clearly named records.
+
+Do not place passwords, API keys, tokens, private client conversations or sensitive production data in this folder.
+
+# 22. Security & .gitignore
+
+Security must be designed into the application, not added at the end.
+
+### .gitignore
+Exclude:
+- `.env`
+- `.env.local`
+- `.env.production`
+- Private credentials.
+- Local database files.
+- Temporary exports.
+- Local uploads.
+- Build output.
+- Cache files.
+- Local test artifacts.
+
+### Secret management
+- Store deployment secrets in GitHub Actions Secrets or the relevant secure platform environment.
+- Store server-side credentials in Vercel and Supabase secure settings.
+- Never expose Supabase service-role keys in browser code.
+- Never commit private keys or passwords.
+- Use Row Level Security for all sensitive database records.
+- Verify access rules for both authorized users.
+
+**Important:** `.gitignore` prevents selected local files from being committed. It is not a security vault and does not remove secrets that were already pushed to GitHub. Rotate any exposed credentials.
+
+# 23. Error Handling & Troubleshooting
+
+Every major feature must have defined error handling.
+
+Do not allow silent failures or confusing generic messages.
+
+### Common error mapping
+
+| Error | Expected behavior |
+|---|---|
+| 400 | Invalid request; explain what needs correction |
+| 401 | Login required / session expired |
+| 403 | Access denied |
+| 404 | Clear not-found page |
+| 409 | Duplicate or conflicting record |
+| 413 | File too large |
+| 422 | Validation error |
+| 429 | Too many requests; retry later |
+| 500 | Unexpected server error |
+| Network failure | Connection warning and retry option |
+| Storage failure | Upload failed; preserve task details |
+| Import failure | Show file, line or message context where possible |
+| Database failure | Record diagnostic details securely |
+
+### Error handling rules
+- Give users understandable notifications.
+- Record technical details in secure logs.
+- Provide a reference/error ID for support.
+- Do not expose database credentials or stack traces to users.
+- Validate inputs before saving.
+- Use safe retry behavior.
+- Prevent duplicate submissions after network interruptions.
+- Preserve unsaved work where practical.
+
+Create:
+- `TROUBLESHOOTING.md`
+- Centralized error handling utilities.
+- Feature-specific validation.
+- Appropriate error pages and notification components.
+
+# 24. Installation & Documentation
+
+The project must include:
+
+- `README.md` — project overview and quick start.
+- `INSTALLATION.md` — local installation.
+- `DEPLOYMENT.md` — Vercel and Supabase setup.
+- `TROUBLESHOOTING.md` — common issues and solutions.
+- `ARCHITECTURE.md` — application structure.
+- `AGENTS.md` — AI development rules.
+- `MEMORY.md` — ongoing project knowledge.
+- `CHANGELOG.md` — meaningful changes and releases.
+
+Include environment-variable examples without actual secrets.
+
+# 25. GitHub Repository Standards & App Identity
+
+Follow GitHub community and repository best practices.
+
+Prepare:
+- Clear repository description.
+- Professional README.
+- Application name and description.
+- Appropriate icon and favicon.
+- App manifest and PWA icons where applicable.
+- Consistent image and asset folders.
+- License selection only after confirming the intended distribution.
+- SEO title and metadata.
+- Open Graph metadata.
+- Accessible page titles and descriptions.
+- Installation and contribution instructions where appropriate.
+
+Do not claim a license or make the repository public without authorization.
+
+# 26. Implementation Roadmap
+
+### Phase 1 — Foundation
+- Create or inspect the GitHub repository.
+- Establish the folder structure.
+- Configure Next.js and TypeScript.
+- Connect Supabase.
+- Configure Vercel.
+- Set up authentication.
+- Configure GitHub Actions.
+- Establish documentation and agent instructions.
+
+### Phase 2 — Database & Security
+- Create database schema.
+- Configure RLS.
+- Create client and task relationships.
+- Add audit records.
+- Configure storage.
+- Test the two-user permissions.
+
+### Phase 3 — Core Application
+- Dashboard.
+- Client management.
+- Task creation and management.
+- Categories and tags.
+- Priorities and reminders.
+- Historical client records.
+
+### Phase 4 — WhatsApp Import
+- TXT parser.
+- Optional image import.
+- Contact matching.
+- Duplicate detection.
+- Incremental imports.
+- Message-to-task linking.
+- Image deletion controls.
+
+### Phase 5 — Specialized Workflows
+- NTN.
+- SECP.
+- Filing.
+- Trademark forms.
+- Four-stage trademark workflow.
+- Letters and announcements.
+
+### Phase 6 — Reports & Review
+- Daily summary.
+- Monthly summary.
+- PDF generation.
+- Supervisor review panel.
+- Approval and correction comments.
+- Historical evidence and attachments.
+
+### Phase 7 — Quality & Launch
+- Security testing.
+- Import testing.
+- Duplicate detection testing.
+- Backup and recovery testing.
+- Mobile and desktop testing.
+- CI verification.
+- Production deployment.
+- Final audit.
+
+# 27. Acceptance Criteria
+
+The application is not considered complete until:
+
+1. Both authorized users can log in securely.
+2. Admin can create and manage clients and tasks.
+3. Every task can be associated with a client reference.
+4. Client history remains accessible.
+5. WhatsApp TXT imports work.
+6. Optional images retain their message associations.
+7. Re-imports append new messages without duplicating old ones.
+8. Tasks support reminders, attachments and status changes.
+9. Trademark cases support all four stages.
+10. Reviewer can approve, reject or request corrections.
+11. Daily and monthly summaries are accurate.
+12. PDF reports can be generated.
+13. Access controls and RLS have been tested.
+14. Backup and recovery procedures are documented and tested.
+15. GitHub Actions checks pass.
+16. Production deployment is verified.
+17. Error messages are understandable and diagnostic records exist.
+18. Documentation and project memory are updated.
+
+---
+
+# Final Development Rule
+
+**Build a reliable system first, then improve it incrementally.**
+
+Do not create unnecessary features, duplicate files, undocumented changes or unverified deployments.
+
+Every meaningful change must have:
+- A clear purpose.
+- Organized implementation.
+- Appropriate testing.
+- A documented Git commit.
+- A GitHub push under the authorized workflow.
+- Verified deployment status where deployment is expected.
+- Updated project memory and audit records when relevant.
+
+The system must remain recoverable, secure, organized and easy to maintain.
+
+**End of Master Blueprint — Version 1.0**

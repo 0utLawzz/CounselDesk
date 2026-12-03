@@ -1,0 +1,6 @@
+{
+  "name": "CounselDesk",
+  "description": "Private WhatsApp records, client registry, task operations, and IPO Pakistan trademark workflow system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
